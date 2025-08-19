@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>All About Sounds.PH – Checkout</title>
+  <style>
+    body { font-family: 'Segoe UI', Tahoma, sans-serif; background: linear-gradient(135deg, #ffdee9, #b5fffc); padding: 20px; }
+    .container { max-width: 600px; margin: auto; background: white; padding: 25px; border-radius: 12px; box-shadow: 0 6px 18px rgba(0,0,0,0.15); animation: fadeIn 1s ease-in-out; }
+    h2 { text-align: center; color: #333; }
+    h3 { color: #444; margin-top: 10px; }
+    label { display: block; margin: 10px 0; font-weight: 500; }
+    input[type="text"], input[type="tel"], textarea { width: 100%; padding: 10px; margin-top: 6px; border: 1px solid #ccc; border-radius: 6px; }
+    button { margin-top: 20px; padding: 10px 18px; border: none; border-radius: 8px; background: #4CAF50; color: white; font-size: 16px; cursor: pointer; transition: 0.3s; }
+    button:hover { background: #45a049; }
+    .progress { display: flex; justify-content: space-between; margin-bottom: 20px; }
+    .progress div { flex: 1; padding: 10px; text-align: center; border-bottom: 4px solid #ccc; color: #666; }
+    .progress .active { border-color: #4CAF50; font-weight: bold; color: #4CAF50; }
+    .form-step { display: none; }
+    .form-step.active { display: block; }
+    .thank-you { text-align: center; display: none; animation: fadeIn 1s ease-in-out; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(20px);} to { opacity: 1; transform: translateY(0);} }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>All About Sounds.PH – Checkout</h2>
+
+    <div class="progress">
+      <div id="progress-step1" class="active">Step 1</div>
+      <div id="progress-step2">Step 2</div>
+    </div>
+
+    <form id="checkoutForm" method="POST" action="https://docs.google.com/forms/d/e/1FAIpQLSd19pHkRbB_s1WVKaMKId4pW79uSi8pWg-08QXIgw7dkCQ4Ow/formResponse" target="hidden_iframe">
+      <div class="form-step active" id="step1">
+        <h3>Step 1: Choose Package 🎵</h3>
+        <label><input type="radio" name="entry.991224144" value="Package 1 – ₱1,500" required> Package 1 – ₱1,500</label>
+        <label><input type="radio" name="entry.991224144" value="Package 2 – ₱799"> Package 2 – ₱799</label>
+        <label><input type="radio" name="entry.991224144" value="Package 3 – ₱499"> Package 3 – ₱499</label>
+        <label><input type="radio" name="entry.991224144" value="Package 4 – ₱499"> Package 4 – ₱499</label>
+        <button type="button" class="next-btn">Next</button>
+      </div>
+
+      <div class="form-step" id="step2">
+        <h3>Step 2: Fill Your Details 📋</h3>
+        <label>Full Name *</label>
+        <input type="text" name="entry.579742713" placeholder="Your full name" required>
+
+        <label>Contact Number *</label>
+        <input type="tel" name="entry.1134943787" placeholder="09XXXXXXXXX" pattern="^09\d{9}$" required>
+
+        <label>Complete Address *</label>
+        <textarea name="entry.376477499" placeholder="Street, Barangay, City/Province" required></textarea>
+
+        <label>Nearest Landmark *</label>
+        <input type="text" name="entry.363529948" placeholder="e.g., Beside the barangay hall" required>
+
+        <button type="button" class="back-btn">Back</button>
+        <button type="submit">Submit</button>
+      </div>
+    </form>
+
+    <div class="thank-you" id="thankYou">
+      <h3>🎉 Thank you for your order!</h3>
+      <p>You’ll be redirected to our Facebook page shortly...</p>
+    </div>
+  </div>
+
+  <iframe name="hidden_iframe" style="display:none;"></iframe>
+
+  <script>
+    const nextBtn = document.querySelector('.next-btn');
+    const backBtn = document.querySelector('.back-btn');
+    const step1 = document.getElementById('step1');
+    const step2 = document.getElementById('step2');
+    const progress1 = document.getElementById('progress-step1');
+    const progress2 = document.getElementById('progress-step2');
+    const form = document.getElementById('checkoutForm');
+    const thankYou = document.getElementById('thankYou');
+
+    nextBtn.addEventListener('click', () => {
+      step1.classList.remove('active');
+      step2.classList.add('active');
+      progress1.classList.remove('active');
+      progress2.classList.add('active');
+    });
+
+    backBtn.addEventListener('click', () => {
+      step2.classList.remove('active');
+      step1.classList.add('active');
+      progress2.classList.remove('active');
+      progress1.classList.add('active');
+    });
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      form.style.display = 'none';
+      document.querySelector('.progress').style.display = 'none';
+      thankYou.style.display = 'block';
+      setTimeout(() => {
+        window.location.href = "https://www.facebook.com/allaboutsoundsphmain";
+      }, 3000);
+      form.submit();
+    });
+  </script>
+</body>
+</html>
